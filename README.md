@@ -3,29 +3,34 @@
 ## 仕組み
 - jekyllを使ってGithubPagesにブログをホストする
 
-## 設計
-- _drafts
-- _includes
-- _layouts
-- _posts
-- assets
+## ディレクトリ構成
+- _drafts: 下書き
+- _includes: ページの枠
+- _layouts: 汎用コンポーネント
+- _posts: 記事
+- assets: 画像ファイルなど
 
 ## 開発
 
-- 現状rubyのバージョンが3.2.0だと、使えない
+- Rubyはrbenvで入れる。バージョンは`.ruby-version`が正で、GitHub Pages本番（[Dependency versions](https://pages.github.com/versions/)）に合わせる
+- macOS標準のRuby（`/usr/bin/ruby`）は使わない
+- `Gemfile`は`github-pages`でJekyll本体のバージョンを決める。`jekyll`を個別に指定しない
 
 ```
-# ruby周り
-rbenv versions
-rbenv global x.x.x
-# Germfile.lockを削除して
+# 初回セットアップ
+brew install rbenv ruby-build
+echo 'eval "$(rbenv init - zsh)"' >> ~/.zshrc   # 追記後にターミナルを開き直す
+rbenv install    # .ruby-versionのバージョンが入る
 bundle install
+
+# localhostで動作確認（http://127.0.0.1:4000/）
+bundle exec jekyll server
+
 # ライブラリのアップデート
 bundle update
-bundle install
-# localhostで動作確認
-bundle exec jekyll server
 ```
+
+- 本番のRubyが上がったら、`.ruby-version`を書き換えて`rbenv install`、`bundle update`の順に実行する
 
 ## 便利なツール
 - [ブログに外部コンテンツを埋め込むIframely](https://iframely.com/try)
